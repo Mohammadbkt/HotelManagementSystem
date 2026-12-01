@@ -6,7 +6,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.UpdateEm
 
     public sealed record UpdateEmployeeContactInfoCommand(
         Guid EmployeeId,
-        string Email,
-        string? PhoneNumber) : IRequest<Result>;
+        string Email) : IRequest<Result>;
 
 }

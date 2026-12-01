@@ -2,7 +2,6 @@ using HotelManagementSystem.Domain.Common;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.Entities.Guest;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 
 namespace HotelManagementSystem.Domain.Entities.Guests;
 
@@ -11,7 +10,7 @@ public sealed class Guest : SoftDeletableEntity
     public string FirstName { get; private set; } = default!;
     public string LastName { get; private set; } = default!;
     public EmailAddress? Email { get; private set; }
-    public PhoneNumber? PhoneNumber { get; private set; }
+    //public PhoneNumber? PhoneNumber { get; private set; }
     public Guid? UserId { get; private set; }
     public DateOnly DateOfBirth { get; private set; }
 
@@ -22,13 +21,11 @@ public sealed class Guest : SoftDeletableEntity
         string firstName,
         string lastName,
         EmailAddress? email,
-        PhoneNumber? phoneNumber,
         DateOnly dateOfBirth) : base(id)
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
-        PhoneNumber = phoneNumber;
         DateOfBirth = dateOfBirth;
     }
 
@@ -36,11 +33,10 @@ public sealed class Guest : SoftDeletableEntity
         string firstName,
         string lastName,
         EmailAddress? email,
-        PhoneNumber? phoneNumber,
         DateOnly dateOfBirth)
     {
 
-        if (email is null && phoneNumber is null)
+        if (email is null)
             return Result<Guest>.Failure(GuestErrors.AtLeastOneContactRequired);
 
 
@@ -66,7 +62,6 @@ public sealed class Guest : SoftDeletableEntity
             firstName.Trim(),
             lastName.Trim(),
             email,
-            phoneNumber,
             dateOfBirth));
     }
 
@@ -98,14 +93,13 @@ public sealed class Guest : SoftDeletableEntity
         return Result.Success();
     }
 
-    public Result UpdateContactInfo(EmailAddress? email, PhoneNumber? phoneNumber)
+    public Result UpdateContactInfo(EmailAddress? email)
     {
 
-        if (email is null && phoneNumber is null)
+        if (email is null)
             return Result.Failure(GuestErrors.AtLeastOneContactRequired);
 
         Email = email;
-        PhoneNumber = phoneNumber;
 
         return Result.Success();
     }

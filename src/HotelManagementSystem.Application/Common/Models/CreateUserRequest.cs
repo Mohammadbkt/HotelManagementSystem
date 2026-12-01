@@ -10,6 +10,5 @@ namespace HotelManagementSystem.Application.Common.Models
     string UserName,
     string? Password,
     string FirstName,
-    string LastName,
-    string? PhoneNumber);
+    string LastName);
 }

@@ -12,7 +12,6 @@ namespace HotelManagementSystem.Application.Features.Identity.Commands.RegisterG
         string LastName,
         DateOnly DateOfBirth,
         string? DeviceName,
-        string? IpAddress,
-        string? PhoneNumber = null
+        string? IpAddress
     ) : IRequest<Result<RegisterGuestResponseDto>>;
 }

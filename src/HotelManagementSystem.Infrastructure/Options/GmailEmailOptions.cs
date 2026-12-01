@@ -1,4 +1,4 @@
-namespace HotelManagementSystem.Infrastructure.Email;
+namespace HotelManagementSystem.Infrastructure.Options;
 
 public sealed class GmailEmailOptions
 {

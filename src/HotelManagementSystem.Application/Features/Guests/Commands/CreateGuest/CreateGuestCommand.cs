@@ -7,7 +7,6 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.CreateGuest
         string FirstName,
         string LastName,
         string? Email,
-        string? Phone,
         DateOnly DateOfBirth
     ) : IRequest<Result<Guid>>;
 }

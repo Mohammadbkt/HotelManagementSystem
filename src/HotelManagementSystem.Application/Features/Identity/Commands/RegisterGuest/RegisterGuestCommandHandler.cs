@@ -32,20 +32,7 @@ public sealed class RegisterGuestCommandHandler(
         if (emailResult.IsError)
             return Result<RegisterGuestResponseDto>.Failure(emailResult.Errors);
 
-        PhoneNumber? phone = null;
-
-        if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
-        {
-            var phoneResult = PhoneNumber.Create(request.PhoneNumber);
-
-            if (phoneResult.IsError)
-                return Result<RegisterGuestResponseDto>.Failure(phoneResult.Errors);
-
-            phone = phoneResult.Value;
-        }
-
         var email = emailResult.Value;
-        var phoneValue = phone?.Value;
 
 
 
@@ -70,7 +57,6 @@ public sealed class RegisterGuestCommandHandler(
                 request.FirstName,
                 request.LastName,
                 emailResult.Value,
-                phone,
                 request.DateOfBirth);
 
             if (guestResult.IsError)
@@ -82,7 +68,6 @@ public sealed class RegisterGuestCommandHandler(
         var createUserRequest = new CreateUserRequest(
             UserName: request.Email,
             Email: request.Email,
-            PhoneNumber: phoneValue,
             FirstName: request.FirstName,
             LastName: request.LastName,
             Password: request.Password);

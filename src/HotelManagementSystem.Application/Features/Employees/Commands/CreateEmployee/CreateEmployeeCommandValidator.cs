@@ -42,11 +42,11 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
             //     .WithMessage("Email is invalid.");
 
             // Phone is optional — only validate format when present.
-            RuleFor(x => x.PhoneNumber)
-                .Must(BeAValidPhoneNumber)
-                .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
-                .WithErrorCode("Employee.PhoneNumberInvalid")
-                .WithMessage("Phone number is invalid.");
+            // RuleFor(x => x.PhoneNumber)
+            //     .Must(BeAValidPhoneNumber)
+            //     .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
+            //     .WithErrorCode("Employee.PhoneNumberInvalid")
+            //     .WithMessage("Phone number is invalid.");
 
             RuleFor(x => x.Role)
                 .IsInEnum()

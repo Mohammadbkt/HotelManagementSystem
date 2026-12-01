@@ -7,7 +7,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Dtos
         string FirstName,
         string LastName,
         string? Email,
-        string? PhoneNumber,
         DateOnly DateOfBirth,
         EmployeeRole Role
 

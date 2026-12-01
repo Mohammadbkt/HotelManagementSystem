@@ -38,13 +38,13 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
             .IsRequired()
             .HasConversion<string>();
 
-            builder.ComplexProperty<PhoneNumber>(h => h.PhoneNumber, p =>
-            {
-                p.Property(x => x.Value)
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .HasColumnName("Phone");
-            });
+            // builder.ComplexProperty<PhoneNumber>(h => h.PhoneNumber, p =>
+            // {
+            //     p.Property(x => x.Value)
+            //         .IsRequired()
+            //         .HasMaxLength(20)
+            //         .HasColumnName("Phone");
+            // });
 
             builder.Property(e => e.EmailAddress)
                     .HasConversion(

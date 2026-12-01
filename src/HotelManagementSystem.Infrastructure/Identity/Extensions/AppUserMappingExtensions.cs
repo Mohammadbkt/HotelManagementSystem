@@ -27,7 +27,6 @@ public static class AppUserMappingExtensions
             user.Email ?? string.Empty,
             user.UserName ?? user.Email ?? string.Empty,
             hotelId,
-            user.PhoneNumber,
             !user.IsDeleted,
             roles.ToList());
     }

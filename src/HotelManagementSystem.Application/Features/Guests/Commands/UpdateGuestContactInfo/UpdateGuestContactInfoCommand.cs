@@ -5,7 +5,6 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.UpdateGuest
 {
     public sealed record UpdateGuestContactInfoCommand(
         Guid GuestId,
-        string? Email,
-        string? Phone
+        string? Email
     ) : IRequest<Result>;
 }

@@ -25,19 +25,19 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.UpdateEm
                 .WithErrorCode("Employee.EmailInvalid")
                 .WithMessage("Email is invalid.");
 
-            RuleFor(x => x.PhoneNumber)
-                .Must(BeAValidPhoneNumber)
-                .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
-                .WithErrorCode("Employee.PhoneNumberInvalid")
-                .WithMessage("Phone number is invalid.");
+            // RuleFor(x => x.PhoneNumber)
+            //     .Must(BeAValidPhoneNumber)
+            //     .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
+            //     .WithErrorCode("Employee.PhoneNumberInvalid")
+            //     .WithMessage("Phone number is invalid.");
         }
 
         private static bool BeAValidEmail(string? email)
             => !string.IsNullOrWhiteSpace(email)
                && !EmailAddress.Create(email).IsError;
 
-        private static bool BeAValidPhoneNumber(string? phone)
-            => !string.IsNullOrWhiteSpace(phone)
-               && !PhoneNumber.Create(phone).IsError;
+        // private static bool BeAValidPhoneNumber(string? phone)
+        //     => !string.IsNullOrWhiteSpace(phone)
+        //        && !PhoneNumber.Create(phone).IsError;
     }
 }

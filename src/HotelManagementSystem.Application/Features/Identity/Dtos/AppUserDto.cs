@@ -9,10 +9,9 @@ namespace HotelManagementSystem.Application.Features.Identity.Dtos
         Guid Id,
         string FirstName,
         string LastName,
-        string Email, 
+        string Email,
         string UserName,
         Guid? HotelId,
-        string? PhoneNumber,
         bool IsActive,
         IReadOnlyCollection<string> Roles
     );

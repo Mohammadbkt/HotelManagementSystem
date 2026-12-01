@@ -2,7 +2,6 @@ using HotelManagementSystem.Application.Common.Errors;
 using HotelManagementSystem.Application.Common.Interfaces;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -43,41 +42,24 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.UpdateEm
             }
             var email = emailResult.Value;
 
-            PhoneNumber? phone = null;
-            if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
-            {
-                var phoneResult = PhoneNumber.Create(request.PhoneNumber);
-                if (phoneResult.IsError)
-                {
-                    _logger.LogWarning(
-                        "Invalid phone {PhoneNumber} when creating employee, {Errors}",
-                        request.PhoneNumber,
-                        phoneResult.Errors);
 
-                    return Result.Failure(phoneResult.Errors);
-                }
-                phone = phoneResult.Value;
-            }
 
             var emailString = email.Value;
-            var phoneString = phone?.Value;
 
             var duplicate = await _context.Employees.AnyAsync(
-                e => e.Id != request.EmployeeId && (e.EmailAddress.Value == emailString ||
-                 (phoneString != null && e.PhoneNumber != null && e.PhoneNumber.Value == phoneString)),
+                e => e.Id != request.EmployeeId && (e.EmailAddress.Value == emailString),
                 cancellationToken);
 
             if (duplicate)
             {
                 _logger.LogWarning(
-                    "Duplicate contact info for employee {EmployeeId} (email {Email}, phone {PhoneNumber})",
+                    "Duplicate contact info for employee {EmployeeId} (email {Email})",
                     request.EmployeeId,
-                    emailString,
-                    phoneString);
+                    emailString);
 
                 return Result.Failure(ApplicationErrors.Employee.AlreadyExists);
             }
-            var contactResult = employee.UpdateContactInfo(phone, email);
+            var contactResult = employee.UpdateContactInfo(email);
             if (contactResult.IsError)
             {
                 _logger.LogWarning(
@@ -91,10 +73,9 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.UpdateEm
             await _context.SaveChangesAsync(cancellationToken);
 
             _logger.LogInformation(
-                "Employee {EmployeeId} contact info updated (email {Email}, phone {PhoneNumber})",
+                "Employee {EmployeeId} contact info updated (email {Email})",
                 request.EmployeeId,
-                emailString,
-                phoneString);
+                emailString);
 
             return Result.Success();
         }

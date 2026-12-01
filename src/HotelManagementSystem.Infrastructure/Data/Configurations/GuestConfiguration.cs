@@ -27,12 +27,12 @@ public sealed class GuestConfiguration : IEntityTypeConfiguration<Guest>
             .HasForeignKey<Guest>(g => g.UserId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        builder.Property(g => g.PhoneNumber)
-            .HasConversion(
-                phone => phone!.Value,
-                value => PhoneNumber.Create(value).Value)
-            .HasMaxLength(16)
-            .IsRequired();
+        // builder.Property(g => g.PhoneNumber)
+        //     .HasConversion(
+        //         phone => phone!.Value,
+        //         value => PhoneNumber.Create(value).Value)
+        //     .HasMaxLength(16)
+        //     .IsRequired();
 
         builder.Property(g => g.Email)
                 .HasConversion(

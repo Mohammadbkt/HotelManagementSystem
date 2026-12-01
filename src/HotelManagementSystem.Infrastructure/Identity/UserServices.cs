@@ -4,10 +4,9 @@ using HotelManagementSystem.Application.Common.Models;
 using HotelManagementSystem.Application.Features.Identity.Dtos;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Infrastructure.Email;
 using HotelManagementSystem.Infrastructure.Identity.Extensions;
+using HotelManagementSystem.Infrastructure.Options;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -20,7 +19,7 @@ public sealed class UserService(
     IRefreshTokenService refreshToken,
     ICurrentUserService currentUser,
     IEmailSender emailSender,
-    IOptions<ResendOptions> resendOptions,
+    IOptions<UrlOptions> urlOptions,
     ILogger<UserService> logger) : IUserService
 {
     private readonly UserManager<AppUser> _userManager = userManager;
@@ -29,7 +28,7 @@ public sealed class UserService(
     private readonly IRefreshTokenService _refreshToken = refreshToken;
     private readonly ICurrentUserService _currentUser = currentUser;
     private readonly IEmailSender _emailSender = emailSender;
-    private readonly IOptions<ResendOptions> _resendOptions = resendOptions;
+    private readonly IOptions<UrlOptions> _urlOptions = urlOptions;
     private readonly ILogger<UserService> _logger = logger;
 
     public async Task<Result> AssignRoleAsync(Guid userId, string role, CancellationToken cancellationToken)
@@ -141,7 +140,6 @@ public sealed class UserService(
         {
             UserName = userRequest.UserName,
             Email = userRequest.Email,
-            PhoneNumber = userRequest.PhoneNumber,
             FirstName = userRequest.FirstName,
             LastName = userRequest.LastName,
             EmailConfirmed = false
@@ -176,7 +174,6 @@ public sealed class UserService(
             Email: user.Email ?? string.Empty,
             UserName: user.UserName ?? string.Empty,
             HotelId: null,
-            PhoneNumber: user.PhoneNumber,
             IsActive: true,
             Roles: Array.Empty<string>());
 
@@ -307,7 +304,7 @@ public sealed class UserService(
 
         var result = await SendTokenEmailAsync(user,
         _userManager.GeneratePasswordResetTokenAsync,
-        _resendOptions.Value.PasswordResetUrlFormat,
+        _urlOptions.Value.PasswordResetUrlFormat,
         "Reset your password",
         "<p>Reset your password by clicking the link below:</p>",
         "Reset password",
@@ -355,7 +352,7 @@ public sealed class UserService(
             user.EmailConfirmed = true;
             await _userManager.UpdateAsync(user);
         }
-        
+
         var revokeResult = await _refreshToken.RevokeAllForUserAsync(user.Id, ct);
         if (!revokeResult.IsSuccess)
         {
@@ -386,7 +383,7 @@ public sealed class UserService(
 
         return await SendTokenEmailAsync(user,
         _userManager.GenerateEmailConfirmationTokenAsync,
-        _resendOptions.Value.ConfirmationUrlFormat,
+        _urlOptions.Value.ConfirmationUrlFormat,
         "Confirm your email",
         "<p>Confirm your email by clicking the link below:</p>",
         "Confirm email",
@@ -401,7 +398,7 @@ public sealed class UserService(
 
         return await SendTokenEmailAsync(user,
             _userManager.GeneratePasswordResetTokenAsync,
-            _resendOptions.Value.PasswordResetUrlFormat,   // the "set password" page is the same page
+            _urlOptions.Value.PasswordResetUrlFormat,   // the "set password" page is the same page
             "You've been invited",
             "<p>An account was created for you. Set your password using the link below:</p>",
             "Set password",
@@ -446,15 +443,15 @@ public sealed class UserService(
         return Result.Success();
     }
 
-     private async Task<Result> SendTokenEmailAsync(
-    AppUser user,
-    Func<AppUser, Task<string>> generateToken,
-    string urlFormat,
-    string subject,
-    string introHtml,
-    string linkLabel,
-    string footerHtml,
-    CancellationToken ct)
+    private async Task<Result> SendTokenEmailAsync(
+       AppUser user,
+       Func<AppUser, Task<string>> generateToken,
+       string urlFormat,
+       string subject,
+       string introHtml,
+       string linkLabel,
+       string footerHtml,
+       CancellationToken ct)
     {
         var emailVo = EmailAddress.Create(user.Email!);
         if (emailVo.IsError)

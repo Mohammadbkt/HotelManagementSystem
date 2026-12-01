@@ -33,12 +33,12 @@ namespace HotelManagementSystem.Application.Features.Employees.Queries.GetEmploy
             if (request.Role.HasValue)
                 query = query.Where(e => e.Role == request.Role);
 
-            if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
-            {
-                var term = request.PhoneNumber.Trim();
-                query = query.Where(e =>
-                        e.PhoneNumber != null && e.PhoneNumber.Value.Contains(term));
-            }
+            // if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
+            // {
+            //     var term = request.PhoneNumber.Trim();
+            //     query = query.Where(e =>
+            //             e.PhoneNumber != null && e.PhoneNumber.Value.Contains(term));
+            // }
 
             if (!string.IsNullOrWhiteSpace(request.Email))
             {

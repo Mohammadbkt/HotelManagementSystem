@@ -1,4 +1,5 @@
 using HotelManagementSystem.Application.Common.Interfaces;
+using HotelManagementSystem.Infrastructure.Options;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Logging;

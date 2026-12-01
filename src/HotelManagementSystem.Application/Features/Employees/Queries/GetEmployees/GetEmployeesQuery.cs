@@ -10,7 +10,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Queries.GetEmploy
         Guid HotelId,
         string? SearchTerm = null,
         EmployeeRole? Role = null,
-        string? PhoneNumber = null,
         string? Email = null,
         string? SortBy = null,
         SortDirection SortDirection = SortDirection.Ascending,

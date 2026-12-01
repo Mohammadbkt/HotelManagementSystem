@@ -6,6 +6,7 @@ using HotelManagementSystem.Infrastructure.Data;
 using HotelManagementSystem.Infrastructure.Email;
 using HotelManagementSystem.Infrastructure.Identity;
 using HotelManagementSystem.Infrastructure.Interceptors;
+using HotelManagementSystem.Infrastructure.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -89,26 +90,13 @@ public static class DependencyInjection
             });
 
 
-        services.AddOptions<ResendOptions>()
-            .BindConfiguration(ResendOptions.SectionName)
-            .Validate(
-                options => !string.IsNullOrWhiteSpace(options.ApiKey),
-                "Resend API key is required.")
-            .Validate(
-                options => !string.IsNullOrWhiteSpace(options.FromEmail),
-                "Resend sender email is required.")
-                .Validate(o => o.ConfirmationUrlFormat.Contains("{token}") && o.ConfirmationUrlFormat.Contains("{email}"),
-          "Resend:ConfirmationUrlFormat must contain {email} and {token}.")
-            .Validate(o => o.PasswordResetUrlFormat.Contains("{token}") && o.PasswordResetUrlFormat.Contains("{email}"),
-                      "Resend:PasswordResetUrlFormat must contain {email} and {token}.")
-            .ValidateOnStart();
-
-        services.AddResend(
-            configuration[$"{ResendOptions.SectionName}:ApiKey"] ?? string.Empty);
+        //
 
         services.Configure<GmailEmailOptions>(configuration.GetSection(GmailEmailOptions.SectionName));
 
         services.AddScoped<IEmailSender, GmailSmtpEmailSender>();
+
+        services.Configure<UrlOptions>(configuration.GetSection(UrlOptions.SectionName));
 
         services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromDays(3));
 

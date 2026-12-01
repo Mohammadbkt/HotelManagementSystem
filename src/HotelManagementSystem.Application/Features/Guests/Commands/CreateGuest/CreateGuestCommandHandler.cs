@@ -3,7 +3,6 @@ using HotelManagementSystem.Application.Common.Interfaces;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.Entities.Guests;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -31,29 +30,16 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.CreateGuest
                 email = emailResult.Value;
             }
 
-            PhoneNumber? phone = null;
-            if (!string.IsNullOrWhiteSpace(request.Phone))
-            {
-                var phoneResult = PhoneNumber.Create(request.Phone);
-                if (phoneResult.IsError)
-                {
-                    _logger.LogWarning("Invalid guest phone {Phone}: {Errors}", request.Phone, phoneResult.Errors);
-                    return Result<Guid>.Failure(phoneResult.Errors);
-                }
 
-                phone = phoneResult.Value;
-            }
-
-            if (email is not null || phone is not null)
+            if (email is not null)
             {
                 var duplicateExists = await _context.Guests.AnyAsync(g =>
-                    (email != null && g.Email != null && g.Email.Value == email.Value) ||
-                    (phone != null && g.PhoneNumber != null && g.PhoneNumber.Value == phone.Value),
+                    email != null && g.Email != null && g.Email.Value == email.Value,
                     cancellationToken);
 
                 if (duplicateExists)
                 {
-                    _logger.LogWarning("Guest already exists (email {Email}, phone {Phone})", request.Email, request.Phone);
+                    _logger.LogWarning("Guest already exists (email {Email})", request.Email);
                     return Result<Guid>.Failure(ApplicationErrors.GuestErrors.AlreadyExists);
                 }
             }
@@ -62,7 +48,6 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.CreateGuest
                             request.FirstName,
                             request.LastName,
                             email,
-                            phone,
                             request.DateOfBirth);
 
             if (guest.IsError)

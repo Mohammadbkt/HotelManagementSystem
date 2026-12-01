@@ -1,4 +1,5 @@
 using HotelManagementSystem.Application.Common.Interfaces;
+using HotelManagementSystem.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Resend;

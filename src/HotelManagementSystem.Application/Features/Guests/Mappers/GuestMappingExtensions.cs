@@ -12,15 +12,14 @@ namespace HotelManagementSystem.Application.Features.Guests.Mappers
                 g.FirstName,
                 g.LastName,
                 g.Email != null ? g.Email.Value : null,
-                g.PhoneNumber != null ? g.PhoneNumber.Value : null,
                 g.DateOfBirth
             );
 
-            private static readonly Func<Guest, GuestDto> _compiledProjection = ProjectionExpression.Compile();
+        private static readonly Func<Guest, GuestDto> _compiledProjection = ProjectionExpression.Compile();
 
-            public static GuestDto ToDto(this Guest guest) =>_compiledProjection(guest);
+        public static GuestDto ToDto(this Guest guest) => _compiledProjection(guest);
 
-            public static IQueryable<GuestDto> ToGuestDto(this IQueryable<Guest> query) 
-                => query.Select(ProjectionExpression); 
+        public static IQueryable<GuestDto> ToGuestDto(this IQueryable<Guest> query)
+            => query.Select(ProjectionExpression);
     }
 }

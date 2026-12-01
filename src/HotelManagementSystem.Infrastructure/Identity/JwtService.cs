@@ -5,6 +5,7 @@ using HotelManagementSystem.Application.Common.Interfaces;
 using HotelManagementSystem.Application.Features.Identity.Dtos;
 using HotelManagementSystem.Application.Features.Identity.Models;
 using HotelManagementSystem.Domain.Common.Result;
+using HotelManagementSystem.Infrastructure.Options;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 

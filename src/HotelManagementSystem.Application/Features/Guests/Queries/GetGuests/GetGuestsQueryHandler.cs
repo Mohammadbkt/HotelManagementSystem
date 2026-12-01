@@ -25,7 +25,6 @@ namespace HotelManagementSystem.Application.Features.Guests.Queries.GetGuests
                 query = query
                         .Where(g => g.FirstName.Contains(request.SearchTerm)
                             || g.LastName.Contains(request.SearchTerm)
-                            || (g.PhoneNumber != null && g.PhoneNumber.Value.Contains(request.SearchTerm))
                             || (g.Email != null && g.Email.Value.Contains(request.SearchTerm)));
 
 
@@ -56,7 +55,7 @@ namespace HotelManagementSystem.Application.Features.Guests.Queries.GetGuests
                         .ToGuestDto()
                         .ToListAsync(cancellationToken);
 
-            
+
             var paginatedResult = new PaginatedList<GuestDto>
             {
                 PageNumber = request.PageNumber,
@@ -69,7 +68,7 @@ namespace HotelManagementSystem.Application.Features.Guests.Queries.GetGuests
             _logger.LogInformation("Fetched {TotalCount} guests (page {PageNumber}/{TotalPages})", totalCount, request.PageNumber, paginatedResult.TotalPages);
             return Result<PaginatedList<GuestDto>>.Success(paginatedResult);
 
-            
+
         }
     }
 }

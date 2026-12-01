@@ -31,9 +31,9 @@ public sealed class RegisterGuestCommandValidator : AbstractValidator<RegisterGu
             .NotEmpty().WithMessage("Last name is required")
             .MaximumLength(50).WithMessage("Last name cannot exceed 50 characters");
 
-        RuleFor(x => x.PhoneNumber)
-            .Matches(@"^\+?[\d\s-]{10,}$").When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
-            .WithMessage("Invalid phone number format");
+        // RuleFor(x => x.PhoneNumber)
+        //     .Matches(@"^\+?[\d\s-]{10,}$").When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber))
+        //     .WithMessage("Invalid phone number format");
 
         RuleFor(x => x.DateOfBirth)
             .NotEmpty();

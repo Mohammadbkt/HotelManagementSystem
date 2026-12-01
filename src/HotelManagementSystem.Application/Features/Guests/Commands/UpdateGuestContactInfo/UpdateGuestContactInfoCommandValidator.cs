@@ -17,12 +17,12 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.UpdateGuest
                 .WithMessage("Email cannot exceed 254 characters.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
-            RuleFor(x => x.Phone)
-                .MaximumLength(30)
-                .WithMessage("Phone number cannot exceed 30 characters.")
-                .Matches(@"^\+?[0-9\s\-()]+$")
-                .WithMessage("Phone number contains invalid characters.")
-                .When(x => !string.IsNullOrWhiteSpace(x.Phone));
+            // RuleFor(x => x.Phone)
+            //     .MaximumLength(30)
+            //     .WithMessage("Phone number cannot exceed 30 characters.")
+            //     .Matches(@"^\+?[0-9\s\-()]+$")
+            //     .WithMessage("Phone number contains invalid characters.")
+            //     .When(x => !string.IsNullOrWhiteSpace(x.Phone));
         }
     }
 }

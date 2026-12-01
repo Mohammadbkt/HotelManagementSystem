@@ -20,6 +20,5 @@ public interface IUserService
 
     public Task<Result> SendInviteAsync(string email, CancellationToken cancellationToken);
     Task<Result> SendEmailConfirmationAsync(string email, CancellationToken cancellationToken);
-
     Task<Result> ConfirmEmailAsync(string email, string token, CancellationToken cancellationToken);
 }

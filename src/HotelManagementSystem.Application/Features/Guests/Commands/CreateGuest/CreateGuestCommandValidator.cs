@@ -19,10 +19,10 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.CreateGuest
                 .MaximumLength(254)
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
-            RuleFor(x => x.Phone)
-                .MaximumLength(30)
-                .Matches(@"^\+?[0-9\s\-()]+$")
-                .When(x => !string.IsNullOrWhiteSpace(x.Phone));
+            // RuleFor(x => x.Phone)
+            //     .MaximumLength(30)
+            //     .Matches(@"^\+?[0-9\s\-()]+$")
+            //     .When(x => !string.IsNullOrWhiteSpace(x.Phone));
 
             RuleFor(x => x.DateOfBirth)
                 .LessThan(DateOnly.FromDateTime(DateTime.UtcNow))

@@ -4,7 +4,6 @@ using HotelManagementSystem.Application.Common.Models;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.Entities.Employee;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -36,17 +35,9 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
             if (emailResult.IsError) return Result<Guid>.Failure(emailResult.Errors);
             var email = emailResult.Value;
 
-            PhoneNumber? phone = null;
-            if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
-            {
-                var phoneResult = PhoneNumber.Create(request.PhoneNumber);
-                if (phoneResult.IsError) return Result<Guid>.Failure(phoneResult.Errors);
-                phone = phoneResult.Value;
-            }
-            var phoneValue = phone?.Value;
 
-            var duplicate = await _context.Employees.AnyAsync(e => e.EmailAddress.Value == email.Value ||
-                    (phoneValue != null && e.PhoneNumber != null && e.PhoneNumber.Value == phoneValue), cancellationToken);
+
+            var duplicate = await _context.Employees.AnyAsync(e => e.EmailAddress.Value == email.Value, cancellationToken);
 
             if (duplicate)
             {
@@ -58,7 +49,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
             var createUserRequest = new CreateUserRequest(
             UserName: request.Email,
             Email: request.Email,
-            PhoneNumber: phoneValue,
             FirstName: request.FirstName,
             LastName: request.LastName,
             Password: request.Password);
@@ -78,7 +68,7 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
                     return Result<Guid>.Failure(roleResult.Errors);
 
                 var employeeResult = Employee.Create(request.HotelId, user.Id, request.FirstName,
-                    request.LastName, phone, email, request.DateOfBirth, request.Role);
+                    request.LastName, email, request.DateOfBirth, request.Role);
                 if (employeeResult.IsError)
                     return Result<Guid>.Failure(employeeResult.Errors);
 
@@ -95,7 +85,7 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
             {
                 _logger.LogError(ex, "Employee creation failed for hotel {HotelId}", request.HotelId);
                 return Result<Guid>.Failure(Error.Failure("Employee.CreateFailed", "Employee could not be created. Please try again."));
-            }   
+            }
 
             await _userService.SendInviteAsync(email.Value, cancellationToken);
 

@@ -11,7 +11,7 @@ namespace HotelManagementSystem.Domain.Entities.Employee
         public Guid HotelId { get; private set; }
         public string FirstName { get; private set; } = default!;
         public string LastName { get; private set; } = default!;
-        public PhoneNumber? PhoneNumber { get; private set; }
+        //public PhoneNumber? PhoneNumber { get; private set; }
         public EmailAddress EmailAddress { get; private set; }
         public Guid UserId { get; private set; }
         public DateOnly DateOfBirth { get; private set; }
@@ -22,20 +22,19 @@ namespace HotelManagementSystem.Domain.Entities.Employee
         {
         }
 
-        private Employee(Guid id, Guid hotelId, Guid userId, string firstName, string lastName, PhoneNumber? phoneNumber, EmailAddress emailAddress, DateOnly dateOfBirth, EmployeeRole role)
+        private Employee(Guid id, Guid hotelId, Guid userId, string firstName, string lastName, EmailAddress emailAddress, DateOnly dateOfBirth, EmployeeRole role)
             : base(id)
         {
             HotelId = hotelId;
             UserId = userId;
             FirstName = firstName;
             LastName = lastName;
-            PhoneNumber = phoneNumber;
             EmailAddress = emailAddress;
             DateOfBirth = dateOfBirth;
             Role = role;
         }
 
-        public static Result<Employee> Create(Guid hotelId, Guid userId, string firstName, string lastName, PhoneNumber? phoneNumber, EmailAddress emailAddress, DateOnly dateOfBirth, EmployeeRole role)
+        public static Result<Employee> Create(Guid hotelId, Guid userId, string firstName, string lastName, EmailAddress emailAddress, DateOnly dateOfBirth, EmployeeRole role)
         {
 
             if (hotelId == Guid.Empty)
@@ -72,7 +71,7 @@ namespace HotelManagementSystem.Domain.Entities.Employee
                 return Result<Employee>.Failure(EmployeeErrors.DateOfBirthInvalid);
 
 
-            return Result<Employee>.Success(new Employee(Guid.NewGuid(), hotelId, userId, firstName.Trim(), lastName.Trim(), phoneNumber, emailAddress, dateOfBirth, role));
+            return Result<Employee>.Success(new Employee(Guid.NewGuid(), hotelId, userId, firstName.Trim(), lastName.Trim(), emailAddress, dateOfBirth, role));
         }
 
         public Result ChangeRole(EmployeeRole role)
@@ -107,9 +106,8 @@ namespace HotelManagementSystem.Domain.Entities.Employee
             return Result.Success();
         }
 
-        public Result UpdateContactInfo(PhoneNumber? phoneNumber, EmailAddress emailAddress)
+        public Result UpdateContactInfo(EmailAddress emailAddress)
         {
-            PhoneNumber = phoneNumber;
             EmailAddress = emailAddress;
             return Result.Success();
         }
@@ -119,7 +117,7 @@ namespace HotelManagementSystem.Domain.Entities.Employee
             if (IsDeleted) return;
 
             base.Delete(deletedBy);
-            
+
             AddDomainEvent(new EmployeeDeletedDomainEvent(Id, UserId, deletedBy));
         }
 

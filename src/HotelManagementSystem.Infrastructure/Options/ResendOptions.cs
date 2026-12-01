@@ -1,4 +1,4 @@
-namespace HotelManagementSystem.Infrastructure.Email;
+namespace HotelManagementSystem.Infrastructure.Options;
 
 public sealed class ResendOptions
 {
@@ -9,7 +9,7 @@ public sealed class ResendOptions
     public string FromEmail { get; init; } = "onboarding@resend.dev";
 
     public string ConfirmationUrlFormat { get; init; } = string.Empty;
-    
+
     public string PasswordResetUrlFormat { get; init; } = string.Empty;
-    
+
 }

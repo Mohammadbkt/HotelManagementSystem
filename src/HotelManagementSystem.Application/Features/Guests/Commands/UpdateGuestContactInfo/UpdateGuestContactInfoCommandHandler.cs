@@ -2,7 +2,6 @@ using HotelManagementSystem.Application.Common.Errors;
 using HotelManagementSystem.Application.Common.Interfaces;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -42,20 +41,7 @@ namespace HotelManagementSystem.Application.Features.Guests.Commands.UpdateGuest
                 email = emailResult.Value;
             }
 
-            PhoneNumber? phone = null;
-            if (!string.IsNullOrWhiteSpace(request.Phone))
-            {
-                var phoneResult = PhoneNumber.Create(request.Phone);
-                if (phoneResult.IsError)
-                {
-                    _logger.LogWarning("Invalid phone {Phone} for guest {GuestId}: {Errors}", request.Phone, request.GuestId, phoneResult.Errors);
-                    return Result.Failure(phoneResult.Errors);
-                }
-
-                phone = phoneResult.Value;
-            }
-
-            var updateResult = guest.UpdateContactInfo(email, phone);
+            var updateResult = guest.UpdateContactInfo(email);
             if (updateResult.IsError)
             {
                 _logger.LogWarning("Failed to update contact info for guest {GuestId}: {Errors}", request.GuestId, updateResult.Errors);

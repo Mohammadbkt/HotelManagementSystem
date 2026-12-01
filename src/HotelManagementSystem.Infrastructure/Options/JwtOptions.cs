@@ -1,4 +1,4 @@
-namespace HotelManagementSystem.Infrastructure.Identity
+namespace HotelManagementSystem.Infrastructure.Options
 {
     public class JwtOptions
     {

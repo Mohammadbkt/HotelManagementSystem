@@ -10,7 +10,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Commands.CreateEm
         string Password,
         string FirstName,
         string LastName,
-        string? PhoneNumber,
         DateOnly DateOfBirth,
         EmployeeRole Role
     ) : IRequest<Result<Guid>>;
