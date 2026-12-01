@@ -1,6 +1,7 @@
 using HotelManagementSystem.Application.Common.Interfaces;
 using HotelManagementSystem.Application.Features.Identity.Dtos;
 using HotelManagementSystem.Domain.Common.Result;
+using HotelManagementSystem.Domain.Entities.Identity;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -27,9 +28,11 @@ public sealed class RefreshTokenCommandHandler(
     {
         var now = DateTimeOffset.UtcNow;
 
+        var hashResult = RefreshToken.HashToken(request.RefreshToken);
+
         var oldToken = await _context.RefreshTokens
             .FirstOrDefaultAsync(
-                x => x.TokenHash == request.RefreshToken,
+                x => x.TokenHash == hashResult,
                 cancellationToken);
 
         if (oldToken is null || oldToken.ExpiresOnUtc <= now)
