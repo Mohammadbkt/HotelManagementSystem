@@ -314,15 +314,6 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "PhoneNumber", "HotelManagementSystem.Domain.Entities.Employee.Employee.PhoneNumber#PhoneNumber", b1 =>
-                        {
-                            b1.Property<string>("Value")
-                                .IsRequired()
-                                .HasMaxLength(20)
-                                .HasColumnType("nvarchar(20)")
-                                .HasColumnName("Phone");
-                        });
-
                     b.HasKey("Id");
 
                     b.HasIndex("HotelId");
@@ -377,11 +368,6 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("PhoneNumber")
-                        .IsRequired()
-                        .HasMaxLength(16)
-                        .HasColumnType("nvarchar(16)");
 
                     b.Property<Guid?>("UserId")
                         .HasColumnType("uniqueidentifier");

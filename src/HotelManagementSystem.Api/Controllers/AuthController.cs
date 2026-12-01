@@ -1,6 +1,8 @@
+using HotelManagementSystem.Application.Features.Identity.Commands.ConfitEmail;
 using HotelManagementSystem.Application.Features.Identity.Commands.Login;
 using HotelManagementSystem.Application.Features.Identity.Commands.RefreshTokens;
 using HotelManagementSystem.Application.Features.Identity.Commands.RegisterGuest;
+using HotelManagementSystem.Application.Features.Identity.Commands.ResendConfirmationEmail;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -28,7 +30,7 @@ public sealed class AuthController(ISender sender) : ApiController
         var result = await _sender.Send(command, cancellationToken);
 
         if (result.IsSuccess)
-            return Ok();
+            return Ok(result.Value);
         else
             return Problem(result.Errors.ToList());
     }
@@ -47,7 +49,7 @@ public sealed class AuthController(ISender sender) : ApiController
     {
         var result = await _sender.Send(command, cancellationToken);
         if (result.IsSuccess)
-            return Ok();
+            return Ok(result.Value);
         else
             return Problem(result.Errors.ToList());
 
@@ -68,8 +70,38 @@ public sealed class AuthController(ISender sender) : ApiController
         var result = await _sender.Send(command, cancellationToken);
 
         if (result.IsSuccess)
-            return Ok();
+            return Ok(result.Value);
         else
             return Problem(result.Errors.ToList());
     }
+
+
+
+    [HttpGet("confirm-email")]
+    [AllowAnonymous]
+    public async Task<IActionResult> ConfirmEmail(
+        [FromQuery] ConfirmEmailCommand command,
+        CancellationToken cancellationToken
+    )
+    {
+        var result = await _sender.Send(command, cancellationToken);
+
+        if (result.IsSuccess)
+            return Ok(new { Message = "Email confirmed successfully! You can now log in." });
+        else
+            return Problem(result.Errors.ToList());
+    }
+
+    [HttpPost("resend-confirmation")]
+    [AllowAnonymous]
+    public async Task<IActionResult> ResendConfirmation([FromBody] ResendConfirmationEmailCommand command, CancellationToken cancellationToken)
+    {
+        var result = await _sender.Send(command, cancellationToken);
+
+        if (result.IsSuccess)
+            return Ok(new { Message = "If the email exists and is unconfirmed, a new confirmation link has been sent." });
+
+        return Problem(result.Errors.ToList());
+    }
+
 }
