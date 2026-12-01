@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 using HotelManagementSystem.Domain.Common.Result;
 
@@ -36,11 +34,10 @@ namespace HotelManagementSystem.Domain.ValueObjects.PhoneNumber
             {
                 return Result<PhoneNumber>.Failure(PhoneNumberErrors.InvalidFormat);
             }
-            
+
             return Result<PhoneNumber>.Success(new PhoneNumber(normalized));
         }
 
         public override string ToString() => Value;
     }
 }
-

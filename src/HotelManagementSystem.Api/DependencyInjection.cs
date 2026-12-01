@@ -18,7 +18,6 @@ public static class DependencyInjection
 
 
         services.AddControllers();
-        services.AddOpenApi();
 
         services.AddCors(options =>
         {

@@ -1,3 +1,4 @@
+using HotelManagementSystem.Application.Features.Hotels.Dtos;
 using HotelManagementSystem.Domain.Common.Result;
 using MediatR;
 
@@ -12,5 +13,5 @@ namespace HotelManagementSystem.Application.Features.Hotels.Commands.CreateHotel
     string? StateOrProvince,
     string? PostalCode,
     string PhoneNumber
-) : IRequest<Result<Guid>>;
+) : IRequest<Result<HotelDto>>;
 }

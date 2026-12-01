@@ -14,7 +14,7 @@ namespace HotelManagementSystem.Api.Controllers
     {
         private readonly ISender _sender = sender;
 
-        [HttpGet("{id:Guid}")]
+        [HttpGet("{id}")]
         [AllowAnonymous]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
