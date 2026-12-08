@@ -15,10 +15,6 @@ namespace HotelManagementSystem.Application.Features.Guests.Mappers
                 g.DateOfBirth
             );
 
-        private static readonly Func<Guest, GuestDto> _compiledProjection = ProjectionExpression.Compile();
-
-        public static GuestDto ToDto(this Guest guest) => _compiledProjection(guest);
-
         public static IQueryable<GuestDto> ToGuestDto(this IQueryable<Guest> query)
             => query.Select(ProjectionExpression);
     }

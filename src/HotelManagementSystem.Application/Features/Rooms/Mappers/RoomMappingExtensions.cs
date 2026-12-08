@@ -16,13 +16,9 @@ namespace HotelManagementSystem.Application.Features.Rooms.Mappers
             r.StatusReason
         );
 
-        private static readonly Func<Room, RoomDto> _compiledProjection = ProjectionExpression.Compile();
-
-        public static RoomDto ToDto(this Room room) => _compiledProjection(room);
-
         public static IQueryable<RoomDto> ToRoomDto(this IQueryable<Room> query)
             => query.Select(ProjectionExpression);
-            
-        }
+
+    }
 
 }

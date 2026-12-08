@@ -16,12 +16,6 @@ namespace HotelManagementSystem.Application.Features.Employees.Mappers
             e.Role
         );
 
-        private static readonly Func<Employee, EmployeeDto> _compiledProjection
-            = ProjectionExpression.Compile();
-
-        public static EmployeeDto ToDto(this Employee employee) => _compiledProjection(employee);
-
-
         public static IQueryable<EmployeeDto> ToEmployeeDto(this IQueryable<Employee> query)
             => query.Select(ProjectionExpression);
     }

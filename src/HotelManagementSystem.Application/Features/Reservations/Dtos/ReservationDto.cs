@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using HotelManagementSystem.Domain.Entities.Reservations;
 
 namespace HotelManagementSystem.Application.Features.Reservations.Dtos
@@ -12,6 +8,33 @@ namespace HotelManagementSystem.Application.Features.Reservations.Dtos
         Guid RoomId,
         ReservationStatus ReservationStatus,
         DateOnly CheckInDate,
-        DateOnly CheckOutDate
+        DateOnly CheckOutDate,
+        string ReservationNumber,
+        int NumberOfAdults,
+        int NumberOfChildren,
+        string? SpecialRequests,
+        decimal BasePricePerNight,
+        decimal TotalAmount,
+        string Currency,
+        DateTimeOffset? CancelledAt,
+        string? CancellationReason,
+        ReservationGuestDto Guest,
+        ReservationRoomDto? Room
+    );
+
+    public sealed record ReservationGuestDto(
+        Guid GuestId,
+        string FirstName,
+        string LastName,
+        string FullName,
+        string? Email,
+        DateOnly DateOfBirth
+    );
+
+    public sealed record ReservationRoomDto(
+        Guid RoomId,
+        string RoomNumber,
+        Guid RoomCategoryId,
+        string RoomCategoryName
     );
 }

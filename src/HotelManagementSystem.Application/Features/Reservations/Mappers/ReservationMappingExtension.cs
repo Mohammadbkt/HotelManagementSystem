@@ -10,17 +10,11 @@ namespace HotelManagementSystem.Application.Features.Reservations.Mappers
         r => new ReservationDto(
             r.Id,
             r.HotelId,
-            r.RoomId ?? Guid.Empty,
+            r.RoomId,
             r.Status,
             r.CheckInDate,
             r.CheckOutDate
             );
-
-
-        private static readonly Func<Reservation, ReservationDto> _compiledProjection = ProjectionExpression.Compile();
-
-        public static ReservationDto ToDto(this Reservation reservation)
-            => _compiledProjection(reservation);
 
         public static IQueryable<ReservationDto> ToReservationDto(this IQueryable<Reservation> query)
             => query.Select(ProjectionExpression);

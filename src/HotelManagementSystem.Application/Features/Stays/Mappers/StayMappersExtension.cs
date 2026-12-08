@@ -16,11 +16,6 @@ namespace HotelManagementSystem.Application.Features.Stays.Mappers
             s.CheckOutDate
         );
 
-        private static readonly Func<Stay, StayDto> _compiledProjection = ProjectionExpression.Compile();
-
-        public static StayDto ToDto(this Stay stay)
-            => _compiledProjection(stay);
-
         public static IQueryable<StayDto> ToStayDto(this IQueryable<Stay> query)
             => query.Select(ProjectionExpression);
 

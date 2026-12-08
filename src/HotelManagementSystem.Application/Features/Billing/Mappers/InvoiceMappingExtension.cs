@@ -43,14 +43,7 @@ namespace HotelManagementSystem.Application.Features.Billing.Mappers
                     .ToList()
             );
 
-        
-        private static readonly Func<Invoice, InvoiceDto>  _compiledProjection 
-            = ProjectionExpression.Compile();
-
-        
-        public static InvoiceDto ToDto(this Invoice invoice) => _compiledProjection(invoice);
-
-        public static IQueryable<InvoiceDto> ToInvoiceDto(this IQueryable<Invoice> query) 
+        public static IQueryable<InvoiceDto> ToInvoiceDto(this IQueryable<Invoice> query)
             => query.Select(ProjectionExpression);
 
     }
