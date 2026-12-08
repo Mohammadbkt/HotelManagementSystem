@@ -1,8 +1,6 @@
 using HotelManagementSystem.Domain.Common;
 using HotelManagementSystem.Domain.Common.Result;
-using HotelManagementSystem.Domain.Entities.Guests;
 using HotelManagementSystem.Domain.ValueObjects.Email;
-using HotelManagementSystem.Domain.ValueObjects.PhoneNumber;
 
 namespace HotelManagementSystem.Domain.Entities.Employee
 {
@@ -11,7 +9,6 @@ namespace HotelManagementSystem.Domain.Entities.Employee
         public Guid HotelId { get; private set; }
         public string FirstName { get; private set; } = default!;
         public string LastName { get; private set; } = default!;
-        //public PhoneNumber? PhoneNumber { get; private set; }
         public EmailAddress EmailAddress { get; private set; }
         public Guid UserId { get; private set; }
         public DateOnly DateOfBirth { get; private set; }
