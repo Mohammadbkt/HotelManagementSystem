@@ -13,7 +13,23 @@ namespace HotelManagementSystem.Application.Features.Stays.Mappers
             s.RoomId,
             s.ReservationId,
             s.CheckInDate,
-            s.CheckOutDate
+            s.CheckOutDate,
+            new StayGuestDto(
+                s.Guest.Id,
+                s.Guest.FirstName,
+                s.Guest.LastName,
+                $"{s.Guest.FirstName} {s.Guest.LastName}".Trim(),
+                s.Guest.Email == null ? null : s.Guest.Email.Value,
+                s.Guest.DateOfBirth
+            ),
+
+            new StayRoomDto(
+                s.Room.Id,
+                s.Room.RoomNumber,
+                s.Room.RoomCategoryId,
+                s.Room.RoomCategory.Name,
+                s.Room.Status.ToString()
+            )
         );
 
         public static IQueryable<StayDto> ToStayDto(this IQueryable<Stay> query)

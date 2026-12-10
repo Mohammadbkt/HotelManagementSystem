@@ -1,6 +1,6 @@
 using HotelManagementSystem.Domain.Common;
 
-namespace HotelManagementSystem.Domain.Entities.Guest
+namespace HotelManagementSystem.Domain.Entities.Guests
 {
     public sealed class GuestDeletedDomainEvent(Guid guestId, Guid? userId, Guid deletedBy) : DomainEvent
     {

@@ -17,13 +17,13 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
 
                      builder.HasKey(r => r.Id);
 
-                     builder.HasOne<Guest>()
+                     builder.HasOne(r => r.Guest)
                              .WithMany()
                              .HasForeignKey(r => r.GuestId)
                              .OnDelete(DeleteBehavior.Restrict);
 
 
-                     builder.HasOne<Room>()
+                     builder.HasOne(r => r.Room)
                          .WithMany()
                          .HasForeignKey(r => r.RoomId)
                          .OnDelete(DeleteBehavior.Restrict);
@@ -35,7 +35,7 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
                             .OnDelete(DeleteBehavior.Restrict);
 
 
-                     builder.HasOne<RoomCategory>()
+                     builder.HasOne(r => r.RoomCategory)
                             .WithMany()
                             .HasForeignKey(s => s.RoomCategoryId)
                             .OnDelete(DeleteBehavior.Restrict);
@@ -44,7 +44,7 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
                             .IsRequired();
 
                      builder.Property(r => r.RoomId)
-                            .IsRequired();
+                            .IsRequired(false);
 
                      builder.Property(r => r.Status)
                             .IsRequired()
@@ -58,11 +58,15 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
                             .IsRequired();
 
                      builder.ComplexProperty(p => p.BasePricePerNight,
-                            m => m.ConfigureMoney("Amount", "Currency"));
+                         m => m.ConfigureMoney("BasePricePerNight_Amount", "BasePricePerNight_Currency"));
 
                      builder.ComplexProperty(p => p.TotalAmount,
-                            m => m.ConfigureMoney("Amount", "Currency"));
+                         m => m.ConfigureMoney("TotalAmount_Amount", "TotalAmount_Currency"));
 
+                     builder.HasIndex(r => new { r.GuestId, r.RoomCategoryId, r.CheckInDate, r.CheckOutDate })
+                            .IsUnique()
+                            .HasFilter("[Status] IN ('Pending', 'Confirmed', 'CheckedIn')")
+                            .HasDatabaseName("IX_Reservations_GuestStay_Unique");
 
                      builder.HasIndex(r => r.GuestId);
                      builder.HasIndex(r => r.RoomId);

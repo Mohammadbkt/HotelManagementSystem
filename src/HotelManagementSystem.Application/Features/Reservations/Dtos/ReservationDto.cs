@@ -5,7 +5,8 @@ namespace HotelManagementSystem.Application.Features.Reservations.Dtos
     public sealed record ReservationDto(
         Guid ReservationId,
         Guid HotelId,
-        Guid RoomId,
+        Guid RoomCategoryId,
+        Guid? RoomId,
         ReservationStatus ReservationStatus,
         DateOnly CheckInDate,
         DateOnly CheckOutDate,
@@ -23,18 +24,21 @@ namespace HotelManagementSystem.Application.Features.Reservations.Dtos
     );
 
     public sealed record ReservationGuestDto(
-        Guid GuestId,
-        string FirstName,
-        string LastName,
-        string FullName,
-        string? Email,
-        DateOnly DateOfBirth
-    );
+       Guid GuestId,
+       string FirstName,
+       string LastName,
+       string? Email,
+       DateOnly DateOfBirth
+   )
+    {
+        public string FullName => $"{FirstName} {LastName}".Trim();
+    }
 
     public sealed record ReservationRoomDto(
-        Guid RoomId,
-        string RoomNumber,
-        Guid RoomCategoryId,
-        string RoomCategoryName
-    );
+    Guid RoomId,
+    string RoomNumber,
+    Guid RoomCategoryId,
+    string RoomCategoryName
+);
+
 }

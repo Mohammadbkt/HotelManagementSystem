@@ -37,13 +37,13 @@ namespace HotelManagementSystem.Infrastructure.Data.Configurations
                 .HasForeignKey(r => r.HotelId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.HasOne<RoomCategory>()
+            builder.HasOne(r => r.RoomCategory)
                 .WithMany()
                 .HasForeignKey(r => r.RoomCategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasIndex(r => r.HotelId);
-            
+
             builder.HasIndex(r => r.RoomCategoryId);
 
             builder.HasIndex(r => new { r.HotelId, r.RoomNumber })

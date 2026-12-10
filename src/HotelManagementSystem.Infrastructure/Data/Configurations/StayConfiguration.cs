@@ -16,12 +16,12 @@ public sealed class StayConfiguration : IEntityTypeConfiguration<Stay>
 
               builder.HasKey(s => s.Id);
 
-              builder.HasOne<Guest>()
+              builder.HasOne(s => s.Guest)
                              .WithMany()
                              .HasForeignKey(s => s.GuestId)
                              .OnDelete(DeleteBehavior.Restrict);
 
-              builder.HasOne<Room>()
+              builder.HasOne(s => s.Room)
                      .WithMany()
                      .HasForeignKey(s => s.RoomId)
                      .OnDelete(DeleteBehavior.Restrict);

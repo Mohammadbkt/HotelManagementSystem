@@ -21,7 +21,7 @@ namespace HotelManagementSystem.Application.Features.Reservations.Queries.GetRes
                             .AsQueryable();
 
             if (request.GuestId.HasValue)
-                query = query.Where(r => r.Id == request.GuestId);
+                query = query.Where(r => r.GuestId == request.GuestId);
 
             if (request.RoomId.HasValue)
                 query = query.Where(r => r.RoomId == request.RoomId);

@@ -1,7 +1,9 @@
 using HotelManagementSystem.Domain.Common;
 using HotelManagementSystem.Domain.Common.Result;
 using HotelManagementSystem.Domain.Entities.Billing;
+using HotelManagementSystem.Domain.Entities.Guests;
 using HotelManagementSystem.Domain.Entities.Reservations;
+using HotelManagementSystem.Domain.Entities.Rooms;
 
 namespace HotelManagementSystem.Domain.Entities.Stays
 {
@@ -14,6 +16,9 @@ namespace HotelManagementSystem.Domain.Entities.Stays
 
         public DateTimeOffset CheckInDate { get; private set; }
         public DateTimeOffset? CheckOutDate { get; private set; }
+
+        public Guest Guest { get; private set; } = default!;
+        public Room Room { get; private set; } = default!;
 
         private Stay()
         {

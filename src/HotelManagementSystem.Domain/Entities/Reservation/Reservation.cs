@@ -1,6 +1,9 @@
 using HotelManagementSystem.Domain.Common;
 using HotelManagementSystem.Domain.Common.Result;
+using HotelManagementSystem.Domain.Entities.Rooms;
+using HotelManagementSystem.Domain.Entities.Rooms.RoomCategories;
 using HotelManagementSystem.Domain.ValueObjects.Money;
+using HotelManagementSystem.Domain.Entities.Guests;
 
 namespace HotelManagementSystem.Domain.Entities.Reservations
 {
@@ -10,6 +13,8 @@ namespace HotelManagementSystem.Domain.Entities.Reservations
         public Guid RoomCategoryId { get; private set; }
         public Guid HotelId { get; private set; }
         public Guid? RoomId { get; private set; }
+
+
 
         public string ReservationNumber { get; private set; } = default!;
 
@@ -26,6 +31,12 @@ namespace HotelManagementSystem.Domain.Entities.Reservations
         public DateTimeOffset? CancelledAt { get; private set; }
         public string? CancellationReason { get; private set; }
         public string? SpecialRequests { get; private set; }
+
+        public Guest Guest { get; private set; } = default!;
+        public Room? Room { get; private set; }
+
+        // Room.cs
+        public RoomCategory RoomCategory { get; private set; } = default!;
 
         private Reservation()
         {

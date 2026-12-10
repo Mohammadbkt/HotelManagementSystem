@@ -5,9 +5,24 @@ namespace HotelManagementSystem.Domain.Entities.Reservations
     public static class ReservationErrors
     {
 
+        public static Error DuplicateReservation =>
+            Error.Conflict(
+                "Reservation.DuplicateReservation",
+                "Duplicate reservation.");
+
+        public static Error NotFound =>
+            Error.NotFound(
+                "Reservation.NotFound",
+                "Reservation not found.");
+
+        public static Error CreationFailed =>
+            Error.Validation(
+                "Reservation.CreationFailed",
+                "Failed to create reservation.");
+
         public static Error InvalidPricing =>
             Error.Validation(
-                "Reservation.InvalidPricing", 
+                "Reservation.InvalidPricing",
                 "Price and total must be greater than zero.");
         public static Error InvalidGuestId =>
             Error.Validation(

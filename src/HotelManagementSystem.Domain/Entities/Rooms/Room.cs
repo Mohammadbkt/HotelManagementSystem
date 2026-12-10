@@ -1,5 +1,6 @@
 using HotelManagementSystem.Domain.Common;
 using HotelManagementSystem.Domain.Common.Result;
+using HotelManagementSystem.Domain.Entities.Rooms.RoomCategories;
 
 namespace HotelManagementSystem.Domain.Entities.Rooms
 {
@@ -10,6 +11,8 @@ namespace HotelManagementSystem.Domain.Entities.Rooms
         public RoomStatus Status { get; private set; }
         public Guid RoomCategoryId { get; private set; }
         public string? StatusReason { get; private set; }
+
+        public RoomCategory RoomCategory { get; private set; } = default!;
 
         private Room() { }
 

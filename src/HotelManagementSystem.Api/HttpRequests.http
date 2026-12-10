@@ -1,62 +1,84 @@
-@host = http://localhost:5030
-@token = {{token}}
+@host = https://localhost:5030
 
-POST {{host}}/api/auth/register
-Accept: application/json
+### 1. Login — capture access token
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
 
-{
-  "email": "",
-  "username": "",
-  "password": "",
-  "firstName": "",
-  "lastName": "",
-  "dateOfBirth": "",
-  "deviceName": null,
-  "ipAddress": null,
-  "phoneNumber": null
-}
+{ "identifier": "barakatmohammad455@gmail.com", "password": "#ABcd1234" }
 
-### ─────────────────────────────
-### GET hotel by id
-### ─────────────────────────────
-# @name getHotel
-GET {{host}}/api/Hotel/{{hotelId}}
-Authorization: Bearer {{token}}
-Accept: application/json
+###
+@accessToken = {{login.response.body.$.accessToken}}
 
-### ─────────────────────────────
-### CREATE hotel
-### ─────────────────────────────
-# @name createHotel
-POST {{host}}/api/Hotel
-Authorization: Bearer {{token}}
+### 2. Get a hotel — capture its Id
+# @name hotels
+GET {{host}}/api/hotel
+Authorization: Bearer {{accessToken}}
+
+###
+@hotelId = {{hotels.response.body.$.items[0].id}}
+
+### 3. Create a room category — capture its Id
+# @name roomCategory
+POST {{host}}/api/RoomCategory
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
-  "name": "Grand Hotel",
-  "address": "123 Main St",
-  "starRating": 5
+  "hotelId": "{{hotelId}}",
+  "name": "Deluxe Room",
+  "description": "A luxurious room with premium amenities.",
+  "maxCapacity": 2,
+  "basePrice": 150.00,
+  "currency": "USD"
 }
+### 4. Get room categories (list) — use this if creation fails or you just want existing ones
+# @name roomCategories
+GET {{host}}/api/RoomCategory?hotelId={{hotelId}}
+Authorization: Bearer {{accessToken}}
 
-### Capture the created id for subsequent calls
-@hotelId = {{createHotel.response.body.$.id}}
+###
+@roomCategoryId = {{roomCategories.response.body.$.items[0].id}}
 
-### ─────────────────────────────
-### UPDATE hotel
-### ─────────────────────────────
-PUT {{host}}/api/Hotel/{{hotelId}}
-Authorization: Bearer {{token}}
+### 4. Create a room using the new category
+POST {{host}}/api/Room
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
-  "id": "{{hotelId}}",
-  "name": "Grand Hotel & Spa",
-  "address": "123 Main St",
-  "starRating": 5
+  "hotelId": "{{hotelId}}",
+  "roomNumber": "402",
+  "roomCategoryId": "{{roomCategoryId}}"
 }
 
-### ─────────────────────────────
-### DELETE hotel
-### ─────────────────────────────
-DELETE {{host}}/api/Hotel/{{hotelId}}
-Authorization: Bearer {{token}}
+### 5. List rooms for the hotel
+# @name rooms
+GET {{host}}/api/room?hotelId={{hotelId}}
+Authorization: Bearer {{accessToken}}
+
+
+###
+@guestId = {{guest.response.body.$.items[0].id}}
+###
+# @name guest
+GET {{host}}/api/guests
+Authorization: Bearer {{accessToken}}
+
+
+###
+# @name reservation
+POST {{host}}/api/Reservations
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "hotelId":"{{hotelId}}",
+    "roomCategoryId":"{{roomCategoryId}}",
+    "roomId":null,
+    "checkInDate":"2026-12-10",
+    "checkOutDate":"2026-12-14",
+    "numberOfAdults":2,
+    "numberOfChildren":0,
+    "specialRequests":null,
+    "guestId": "{{guestId}}"
+}
