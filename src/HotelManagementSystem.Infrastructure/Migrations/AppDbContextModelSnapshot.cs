@@ -558,7 +558,7 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                     b.Property<Guid>("RoomCategoryId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("RoomId")
+                    b.Property<Guid?>("RoomId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("SpecialRequests")
@@ -574,17 +574,15 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                             b1.IsRequired();
 
                             b1.Property<decimal>("Amount")
-                                .ValueGeneratedOnUpdateSometimes()
                                 .HasPrecision(18, 2)
                                 .HasColumnType("decimal(18,2)")
-                                .HasColumnName("Amount");
+                                .HasColumnName("BasePricePerNight_Amount");
 
                             b1.Property<string>("Currency")
                                 .IsRequired()
-                                .ValueGeneratedOnUpdateSometimes()
                                 .HasMaxLength(3)
                                 .HasColumnType("nchar(3)")
-                                .HasColumnName("Currency")
+                                .HasColumnName("BasePricePerNight_Currency")
                                 .IsFixedLength();
                         });
 
@@ -593,17 +591,15 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                             b1.IsRequired();
 
                             b1.Property<decimal>("Amount")
-                                .ValueGeneratedOnUpdateSometimes()
                                 .HasPrecision(18, 2)
                                 .HasColumnType("decimal(18,2)")
-                                .HasColumnName("Amount");
+                                .HasColumnName("TotalAmount_Amount");
 
                             b1.Property<string>("Currency")
                                 .IsRequired()
-                                .ValueGeneratedOnUpdateSometimes()
                                 .HasMaxLength(3)
                                 .HasColumnType("nchar(3)")
-                                .HasColumnName("Currency")
+                                .HasColumnName("TotalAmount_Currency")
                                 .IsFixedLength();
                         });
 
@@ -1085,7 +1081,7 @@ namespace HotelManagementSystem.Infrastructure.Migrations
 
             modelBuilder.Entity("HotelManagementSystem.Domain.Entities.Reservations.Reservation", b =>
                 {
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Guests.Guest", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Guests.Guest", "Guest")
                         .WithMany()
                         .HasForeignKey("GuestId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1097,17 +1093,22 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.RoomCategories.RoomCategory", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.RoomCategories.RoomCategory", "RoomCategory")
                         .WithMany()
                         .HasForeignKey("RoomCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.Room", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.Room", "Room")
                         .WithMany()
                         .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Guest");
+
+                    b.Navigation("Room");
+
+                    b.Navigation("RoomCategory");
                 });
 
             modelBuilder.Entity("HotelManagementSystem.Domain.Entities.Rooms.Room", b =>
@@ -1118,11 +1119,13 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.RoomCategories.RoomCategory", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.RoomCategories.RoomCategory", "RoomCategory")
                         .WithMany()
                         .HasForeignKey("RoomCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("RoomCategory");
                 });
 
             modelBuilder.Entity("HotelManagementSystem.Domain.Entities.Rooms.RoomCategories.RoomCategory", b =>
@@ -1136,7 +1139,7 @@ namespace HotelManagementSystem.Infrastructure.Migrations
 
             modelBuilder.Entity("HotelManagementSystem.Domain.Entities.Stays.Stay", b =>
                 {
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Guests.Guest", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Guests.Guest", "Guest")
                         .WithMany()
                         .HasForeignKey("GuestId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1153,11 +1156,15 @@ namespace HotelManagementSystem.Infrastructure.Migrations
                         .HasForeignKey("ReservationId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.Room", null)
+                    b.HasOne("HotelManagementSystem.Domain.Entities.Rooms.Room", "Room")
                         .WithMany()
                         .HasForeignKey("RoomId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Guest");
+
+                    b.Navigation("Room");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
